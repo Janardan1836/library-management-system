@@ -180,3 +180,13 @@ Route::get('/returned-books', [IssuedBookController::class, 'returnedBooks'])
 Route::get('/user/return-book/{id}', [IssuedBookController::class, 'userReturnBook'])
     ->middleware('auth')
     ->name('user.return.book');
+    Route::get('/admin/login', [AuthController::class, 'showAdminLogin'])->name('admin.login');
+
+Route::post('/admin/login', [AuthController::class, 'adminLogin'])->name('admin.login.submit');
+
+Route::get('/admin/dashboard', [AuthController::class, 'adminDashboard'])
+    ->name('admin.dashboard');
+
+Route::get('/admin/logout', [AuthController::class, 'adminLogout'])
+    ->name('admin.logout');
+    

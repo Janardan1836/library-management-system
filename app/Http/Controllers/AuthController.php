@@ -4,24 +4,27 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Admin;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 
 class AuthController extends Controller
 {
-    // Show login page: home.blade.php
+    // ================= USER LOGIN =================
+
     public function showLogin()
     {
         return view('home-interface.home');
     }
 
-    // Show register page: register.blade.php
+    // ================= USER REGISTER =================
+
     public function showRegister()
     {
         return view('home-interface.register');
     }
 
-    // Save registration data in users table
     public function registerSubmit(Request $request)
     {
         $request->validate([
@@ -42,7 +45,8 @@ class AuthController extends Controller
             ->with('success', 'Registration successful. Please login.');
     }
 
-    // Check login email and password
+    // ================= USER LOGIN SUBMIT =================
+
     public function loginSubmit(Request $request)
     {
         $request->validate([
@@ -58,6 +62,7 @@ class AuthController extends Controller
         $remember = $request->has('remember');
 
         if (Auth::attempt($credentials, $remember)) {
+
             $request->session()->regenerate();
 
             return redirect()->route('user.dashbord');
@@ -68,20 +73,24 @@ class AuthController extends Controller
             ->with('error', 'Incorrect email or password.');
     }
 
-    // Show dashboard: userdashbord.blade.php
-    // public function userDashboard()
-    // {
-    //     return view('home-interface.userdashbord');
-    // }
-    // Show dashboard
-public function userDashboard()
-{
-    $user = Auth::user();
+    // ================= USER DASHBOARD =================
 
-    return view('home-interface.userdashbord', compact('user'));
-}
+    public function userDashboard()
+    {
+        $user = Auth::user();
 
-    // Logout user
+        return view('home-interface.userdashbord', compact('user'));
+    }
+
+    // ================= USER PROFILE =================
+
+    public function userProfile()
+    {
+        return view('home-interface.userprofile');
+    }
+
+    // ================= USER LOGOUT =================
+
     public function logout(Request $request)
     {
         Auth::logout();
@@ -92,8 +101,93 @@ public function userDashboard()
         return redirect()->route('home')
             ->with('success', 'Logged out successfully.');
     }
-    public function userProfile()
+
+    // ================= ADMIN LOGIN PAGE =================
+
+    public function showAdminLogin()
+    {
+        return view('admin.login');
+    }
+
+    // ================= ADMIN LOGIN =================
+
+    public function adminLogin(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        $admin = Admin::where('email', $request->email)->first();
+
+        if ($admin && Hash::check($request->password, $admin->password)) {
+
+            Session::put('admin_id', $admin->id);
+            Session::put('admin_name', $admin->name);
+
+            return redirect()->route('admin.dashboard');
+        }
+
+        return back()->with('error', 'Invalid Email or Password.');
+    }
+
+    // ================= ADMIN DASHBOARD =================
+
+    public function adminDashboard()
 {
-    return view('home-interface.userprofile');
+    if (!Session::has('admin_id')) {
+        return redirect('/admin/login');
+    }
+
+
+    $totalBooks = \App\Models\Book::count();
+    $totalUsers = \App\Models\User::count();
+
+    $totalBooksIssued = \App\Models\IssuedBook::where('status', 'Issued')->count();
+    $booksReturned = \App\Models\IssuedBook::where('status', 'Returned')->count();
+
+    $booksDueSoon = \App\Models\IssuedBook::where('status', 'Issued')
+        ->whereDate('due_date', '<=', now()->addDays(3))
+        ->count();
+
+    $currentIssuedBooks = \App\Models\IssuedBook::with('book')
+        ->where('status', 'Issued')
+        ->latest()
+        ->take(5)
+        ->get();
+
+    $recentBooks = \App\Models\Book::latest()
+        ->take(5)
+        ->get();
+
+    $newRegistrations = \App\Models\User::whereDate('created_at', today())->count();
+
+    $availableBooks = \App\Models\Book::where('quantity', '>', 0)->count();
+
+    return view('admin.dashboard', compact(
+        'totalBooks',
+        'totalUsers',
+        'totalBooksIssued',
+        'booksReturned',
+        'booksDueSoon',
+        'currentIssuedBooks',
+        'recentBooks',
+        'newRegistrations',
+        'availableBooks'
+    ));
 }
+    // ================= ADMIN LOGOUT =================
+
+
+public function adminLogout(Request $request)
+{
+    Session::forget('admin_id');
+    Session::forget('admin_name');
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('admin.login'); // Admin login page
+}
+
 }

@@ -11,16 +11,16 @@ class AddStatusToUserBookTable extends Migration
      *
      * @return void
      */
-    public function up()
-    {
-        Schema::table('user_book', function (Blueprint $table) {
+    // public function up()
+    // {
+    //     Schema::table('user_book', function (Blueprint $table) {
 
-            $table->string('status')
-                  ->default('Pending')
-                  ->after('due_date');
+    //         $table->string('status')
+    //               ->default('Pending')
+    //               ->after('due_date');
 
-        });
-    }
+    //     });
+    // }
 
 
     /**
