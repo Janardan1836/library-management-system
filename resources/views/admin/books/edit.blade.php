@@ -15,9 +15,10 @@
         Edit Book
     </h2>
 
-    <form action="/books/update/{{ $book->id }}" method="POST">
+    <form action="{{ route('books.update', $book->id) }}" method="POST">
 
         @csrf
+        @method('PUT')
 
         <div class="mb-4">
             <label class="block font-semibold mb-2">
@@ -27,7 +28,7 @@
             <input
                 type="text"
                 name="title"
-                value="{{ $book->title }}"
+                value="{{ old('title', $book->title) }}"
                 class="w-full border rounded p-3"
                 required>
         </div>
@@ -40,7 +41,7 @@
             <input
                 type="text"
                 name="author"
-                value="{{ $book->author }}"
+                value="{{ old('author', $book->author) }}"
                 class="w-full border rounded p-3"
                 required>
         </div>
@@ -53,7 +54,7 @@
             <input
                 type="text"
                 name="category"
-                value="{{ $book->category }}"
+                value="{{ old('category', $book->category) }}"
                 class="w-full border rounded p-3"
                 required>
         </div>
@@ -66,7 +67,7 @@
             <input
                 type="number"
                 name="quantity"
-                value="{{ $book->quantity }}"
+                value="{{ old('quantity', $book->quantity) }}"
                 class="w-full border rounded p-3"
                 required>
         </div>
@@ -74,13 +75,11 @@
         <button
             type="submit"
             class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700">
-
             Update Book
-
         </button>
 
-        <a href="/books"
-           class="ml-4 text-gray-700">
+        <a href="{{ route('books.index') }}"
+           class="ml-4 text-gray-700 hover:text-black">
             Cancel
         </a>
 

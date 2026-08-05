@@ -135,27 +135,31 @@
         <!-- Top Navbar -->
 
         <div class="bg-white shadow px-10 py-5 flex justify-between items-center">
+<div>
 
-            <div>
+    <h1 class="text-3xl font-bold text-gray-800">
+        Dashboard
+    </h1>
 
-                <h1 class="text-3xl font-bold text-gray-800">
+    @php
+    $hour = now()->timezone('Asia/Kathmandu')->hour;
 
-                    Dashboard
+    if ($hour >= 5 && $hour < 12) {
+        $greeting = 'Good Morning';
+    } elseif ($hour >= 12 && $hour < 17) {
+        $greeting = 'Good Afternoon';
+    } elseif ($hour >= 17 && $hour < 21) {
+        $greeting = 'Good Evening';
+    } else {
+        $greeting = 'Good Night';
+    }
+@endphp
 
-                </h1>
+<p class="text-gray-500 font-medium">
+    Welcome Back! {{ $greeting }} 👋
+</p>
 
-                <p class="text-gray-500">
-
-                    Welcome back,
-                    <span class="font-semibold text-blue-600">
-
-                        {{ session('user_name') }}
-
-                    </span>
-
-                </p>
-
-            </div>
+</div>
 
             <!-- Right Side -->
 

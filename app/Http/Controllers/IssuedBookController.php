@@ -16,9 +16,7 @@ class IssuedBookController extends Controller
 {
 
     /*
-    |--------------------------------------------------------------------------
     | ADMIN : Issue Book Form
-    |--------------------------------------------------------------------------
     */
 
     public function create()
@@ -42,9 +40,7 @@ class IssuedBookController extends Controller
 
 
     /*
-    |--------------------------------------------------------------------------
     | ADMIN : Save Issued Book
-    |--------------------------------------------------------------------------
     */
 
     public function store(Request $request)
@@ -100,9 +96,7 @@ class IssuedBookController extends Controller
 
 
     /*
-    |--------------------------------------------------------------------------
     | ADMIN : Issued Books
-    |--------------------------------------------------------------------------
     */
 
     public function index()
@@ -126,9 +120,7 @@ class IssuedBookController extends Controller
 
 
     /*
-    |--------------------------------------------------------------------------
     | USER : Open Issue Page
-    |--------------------------------------------------------------------------
     */
 
     public function showIssueForm($id)
@@ -151,9 +143,7 @@ class IssuedBookController extends Controller
 
 
     /*
-    |--------------------------------------------------------------------------
     | USER : Send Issue Request
-    |--------------------------------------------------------------------------
     */
 
     public function issueBook(Request $request)
@@ -245,9 +235,7 @@ class IssuedBookController extends Controller
 
 
     /*
-    |--------------------------------------------------------------------------
     | USER : My Requests
-    |--------------------------------------------------------------------------
     */
 
    public function userIssuedBooks()
@@ -284,9 +272,7 @@ public function userReturnBook($id)
 
 
     /*
-    |--------------------------------------------------------------------------
     | ADMIN : Approve Request
-    |--------------------------------------------------------------------------
     */
 
    public function approveRequest($id)
@@ -343,9 +329,7 @@ public function userReturnBook($id)
 
 
     /*
-    |--------------------------------------------------------------------------
     | ADMIN : Return Book
-    |--------------------------------------------------------------------------
     */
 
     public function returnBook($id)
@@ -381,9 +365,7 @@ public function userReturnBook($id)
 
 
     /*
-    |--------------------------------------------------------------------------
     | ADMIN : Returned Books
-    |--------------------------------------------------------------------------
     */
 
     public function returnedBooks()
@@ -411,9 +393,7 @@ public function userReturnBook($id)
 
 
     /*
-    |--------------------------------------------------------------------------
     | ADMIN : Due Books
-    |--------------------------------------------------------------------------
     */
 
     public function dueBooks()
