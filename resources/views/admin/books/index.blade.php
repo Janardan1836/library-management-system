@@ -51,16 +51,22 @@
 
             <td class="p-3">
 
-                <a href="/books/edit/{{ $book->id }}"
-                   class="bg-yellow-500 text-white px-3 py-1 rounded">
-                    Edit
-                </a>
+                <a href="{{ route('books.edit', $book->id) }}"
+   class="bg-yellow-500 text-white px-3 py-1 rounded">
+    Edit
+</a>
 
-                <a href="/books/delete/{{ $book->id }}"
-                   onclick="return confirm('Delete this book?')"
-                   class="bg-red-600 text-white px-3 py-1 rounded ml-2">
-                    Delete
-                </a>
+                <form action="{{ route('books.destroy', $book->id) }}" method="POST" class="inline">
+    @csrf
+    @method('DELETE')
+
+    <button
+        type="submit"
+        onclick="return confirm('Delete this book?')"
+        class="bg-red-600 text-white px-3 py-1 rounded ml-2">
+        Delete
+    </button>
+</form>
 
             </td>
         </tr>

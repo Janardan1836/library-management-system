@@ -115,14 +115,14 @@
 
 </a>
 
-            <a href="/logout"
-               class="flex items-center gap-4 px-8 py-4 mt-6 text-red-300 hover:bg-red-600 hover:text-white transition">
+          <div class="mt-12 px-4">
+        <a href="{{ route('admin.logout') }}"
+           class="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-red-500 to-red-700 text-white font-semibold py-3 rounded-xl shadow-lg hover:from-red-600 hover:to-red-800 transition duration-300">
+            🚪 <span>Logout</span>
+        </a>
+    </div>
 
-                <span class="text-xl">🚪</span>
-
-                Logout
-
-            </a>
+<!-- ......... -->
 
         </div>
 
@@ -135,27 +135,31 @@
         <!-- Top Navbar -->
 
         <div class="bg-white shadow px-10 py-5 flex justify-between items-center">
+<div>
 
-            <div>
+    <h1 class="text-3xl font-bold text-gray-800">
+        Dashboard
+    </h1>
 
-                <h1 class="text-3xl font-bold text-gray-800">
+    @php
+    $hour = now()->timezone('Asia/Kathmandu')->hour;
 
-                    Dashboard
+    if ($hour >= 5 && $hour < 12) {
+        $greeting = 'Good Morning';
+    } elseif ($hour >= 12 && $hour < 17) {
+        $greeting = 'Good Afternoon';
+    } elseif ($hour >= 17 && $hour < 21) {
+        $greeting = 'Good Evening';
+    } else {
+        $greeting = 'Good Night';
+    }
+@endphp
 
-                </h1>
+<p class="text-gray-500 font-medium">
+    Welcome Back! {{ $greeting }} 👋
+</p>
 
-                <p class="text-gray-500">
-
-                    Welcome back,
-                    <span class="font-semibold text-blue-600">
-
-                        {{ session('user_name') }}
-
-                    </span>
-
-                </p>
-
-            </div>
+</div>
 
             <!-- Right Side -->
 
@@ -586,13 +590,10 @@
 
                         </a>
 
-                        <a href="/logout"
-                           class="block bg-red-600 text-white text-center py-3 rounded-xl hover:bg-red-700">
-
-                            🚪 Logout
-
-                        </a>
-
+                       <a href="{{ url('/admin/logout') }}"
+   class="block bg-red-600 text-white text-center py-3 rounded-xl hover:bg-red-700">
+    🚪 Logout
+</a>
                     </div>
                 </div>
             </div>

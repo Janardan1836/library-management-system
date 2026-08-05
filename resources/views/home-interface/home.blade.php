@@ -298,7 +298,9 @@
                 to endless learning and imagination.
             </p>
 
-            <a href="#" class="learn-btn">LEARN MORE</a>
+            <a href="{{ route('admin.login') }}" class="learn-btn">
+    Admin Login
+</a>
 
             <div class="slider-dots">
                 <span></span>
