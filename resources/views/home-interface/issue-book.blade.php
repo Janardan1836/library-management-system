@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Issued Books</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body class="bg-gray-100">
@@ -16,7 +17,7 @@
 
         <a href="{{ route('user.dashboard') }}"
            class="bg-gray-700 text-white px-5 py-2 rounded hover:bg-gray-800">
-            ← Back
+            <i class="fas fa-arrow-left mr-1"></i>Back
         </a>
     </div>
 
@@ -52,7 +53,7 @@
         <tr class="border-t text-center hover:bg-gray-50">
 
             <td class="p-3">{{ $issue->book->title }}</td>
-            <td class="p-3">{{ $issue->book->author }}</td>
+            <td class="p-3">{{ $issue->book->author->name ?? '—' }}</td>
             <td class="p-3">{{ $issue->issue_date }}</td>
             <td class="p-3">{{ $issue->due_date }}</td>
 

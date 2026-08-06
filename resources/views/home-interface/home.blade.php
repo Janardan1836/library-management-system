@@ -13,6 +13,7 @@
             font-family: Arial, sans-serif;
         }
 
+
         body {
             min-height: 100vh;
             background: linear-gradient(135deg, #071a38, #174b9b);
@@ -276,6 +277,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
@@ -284,7 +286,7 @@
 
         <section class="hero-section">
 
-            <div class="tag">📚 &nbsp; 500+ Books Available</div>
+            <div class="tag"><i class="fas fa-book-open"></i> &nbsp; 500+ Books Available</div>
 
             <h1>
                 <span class="blue-text">Smart</span><br>
@@ -311,7 +313,7 @@
 
         <section class="login-card">
 
-            <div class="login-logo">📖</div>
+            <div class="login-logo"><i class="fas fa-book" style="color:#1a56bd"></i></div>
 
             <h2>MEMBER LOGIN</h2>
 

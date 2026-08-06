@@ -6,6 +6,7 @@
     <title>User Profile</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="bg-gray-100">
 
@@ -15,12 +16,12 @@
 
         <div class="flex justify-between items-center mb-8">
             <h2 class="text-3xl font-bold text-blue-700">
-                👤 My Profile
+                <i class="fas fa-user mr-2"></i>My Profile
             </h2>
 
             <a href="{{ route('user.dashboard') }}"
                class="bg-gray-700 text-white px-5 py-2 rounded hover:bg-gray-800">
-                ← Back to Dashboard
+                <i class="fas fa-arrow-left mr-1"></i>Back to Dashboard
             </a>
         </div>
 
@@ -74,7 +75,7 @@
         <div class="mt-8">
             <a href="{{ route('logout') }}"
                class="bg-red-600 text-white px-5 py-2 rounded hover:bg-red-700">
-                Logout
+                <i class="fas fa-right-from-bracket mr-1"></i>Logout
             </a>
         </div>
 

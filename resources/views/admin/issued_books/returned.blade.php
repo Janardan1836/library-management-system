@@ -1,104 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Returned Books</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100">
+@extends('layouts.admin')
 
-<div class="p-4 sm:p-6">
+@section('title', 'Returned Books')
+@section('page-title', 'Returned Books')
+@section('page-subtitle', 'Books successfully returned by members')
 
-    <div class="max-w-7xl mx-auto bg-white rounded-xl shadow p-6">
+@section('content')
 
-        <h1 class="text-2xl font-bold text-gray-800 mb-6">
-            Returned Books
-        </h1>
-
-        <div class="overflow-x-auto">
-
-            <table class="w-full border">
-
-                <thead class="bg-gray-200">
-
-                    <tr>
-                      <th class="border p-3">SN</th>
-<th class="border p-3">Book</th>
-<th class="border p-3">User</th>
-<th class="border p-3">Issue Date</th>
-<th class="border p-3">Due Date</th>
-<th class="border p-3">Return Date</th>
-<th class="border p-3">Status</th>
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                @forelse($returnedBooks as $book)
-
-                    <tr class="hover:bg-gray-50">
-
-                        <td class="border p-3 text-center">
-                            {{ $loop->iteration }}
-                        </td>
-
-                        <td class="border p-3">
-                            {{ $book->book->title ?? 'N/A' }}
-                        </td>
-
-                        <td class="border p-3">
-                            {{ $book->user->name ?? 'N/A' }}
-                        </td>
-
-                        <td class="border p-3">
-                            {{ $book->issue_date }}
-                        </td>
-
-                        <td class="border p-3">
-                            {{ $book->due_date }}
-                        </td>
-<td class="border p-3">
-                            {{ $book->return_date }}
-                        </td>
-                        <td class="border p-3">
-
-    <span class="bg-green-100 text-green-700 px-3 py-1 rounded">
-        {{ $book->status }}
-    </span>
-
-</td>
-
-                    </tr>
-
-                @empty
-
-                    <tr>
-
-                        <td colspan="6" class="text-center p-5 text-gray-500">
-                            No returned books found
-                        </td>
-
-                    </tr>
-
-                @endforelse
-
-                </tbody>
-
-            </table>
-
-        </div>
-<div class="mt-6">
-        <a href="/dashboard"
-           class="bg-gray-700 text-white px-5 py-2 rounded">
-            ← Back to Dashboard
-        </a>
+<div class="bg-white rounded-2xl shadow overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-gray-50 border-b">
+                <tr>
+                    <th class="px-4 py-4 text-left text-gray-600 font-semibold">#</th>
+                    <th class="px-4 py-4 text-left text-gray-600 font-semibold">Book</th>
+                    <th class="px-4 py-4 text-left text-gray-600 font-semibold">Member</th>
+                    <th class="px-4 py-4 text-center text-gray-600 font-semibold">Issue Date</th>
+                    <th class="px-4 py-4 text-center text-gray-600 font-semibold">Due Date</th>
+                    <th class="px-4 py-4 text-center text-gray-600 font-semibold">Return Date</th>
+                    <th class="px-4 py-4 text-center text-gray-600 font-semibold">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($returnedBooks as $record)
+            <tr class="border-t hover:bg-gray-50 transition">
+                <td class="px-4 py-3 text-gray-400 text-sm">{{ $loop->iteration }}</td>
+                <td class="px-4 py-3 font-medium text-gray-800">{{ $record->book->title ?? 'N/A' }}</td>
+                <td class="px-4 py-3">
+                    <p class="font-medium text-gray-800">{{ $record->user->name ?? 'N/A' }}</p>
+                    <p class="text-xs text-gray-500">{{ $record->user->email ?? '' }}</p>
+                </td>
+                <td class="px-4 py-3 text-center text-gray-600 text-sm">{{ $record->issue_date }}</td>
+                <td class="px-4 py-3 text-center text-gray-600 text-sm">{{ $record->due_date }}</td>
+                <td class="px-4 py-3 text-center text-gray-600 text-sm font-medium">{{ $record->return_date }}</td>
+                <td class="px-4 py-3 text-center">
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">
+                        <i class="fas fa-circle-check mr-1"></i>Returned
+                    </span>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <td colspan="7" class="text-center py-12 text-gray-400">No returned books yet.</td>
+            </tr>
+            @endforelse
+            </tbody>
+        </table>
     </div>
-    </div>
-
 </div>
 
-</body>
-</html>
+@if($returnedBooks->hasPages())
+    <div class="mt-5">
+        {{ $returnedBooks->links() }}
+    </div>
+@endif
+
+@endsection

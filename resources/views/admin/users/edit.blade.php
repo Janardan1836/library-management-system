@@ -1,64 +1,43 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit User</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100">
+@extends('layouts.admin')
 
-<div class="max-w-xl mx-auto mt-10 bg-white p-8 rounded shadow">
+@section('title', 'Edit User')
+@section('page-title', 'Edit User')
+@section('page-subtitle', 'Update member details')
 
-<h2 class="text-3xl font-bold mb-6">
-Edit User
-</h2>
+@section('content')
 
-<form action="/users/update/{{ $user->id }}" method="POST">
+<div class="max-w-xl">
+    <div class="bg-white rounded-2xl shadow p-8">
+        <form action="/users/update/{{ $user->id }}" method="POST" class="space-y-5">
+            @csrf
 
-@csrf
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Name</label>
+                <input type="text" name="name" value="{{ old('name', $user->name) }}"
+                       class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none">
+            </div>
 
-<label>Name</label>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                <input type="email" name="email" value="{{ old('email', $user->email) }}"
+                       class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none">
+            </div>
 
-<input
-type="text"
-name="name"
-value="{{ $user->name }}"
-class="w-full border p-3 rounded mb-4">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Address</label>
+                <input type="text" name="address" value="{{ old('address', $user->address) }}"
+                       class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none">
+            </div>
 
-<label>Email</label>
-
-<input
-type="email"
-name="email"
-value="{{ $user->email }}"
-class="w-full border p-3 rounded mb-4">
-
-
-
-<label>Address</label>
-
-<input
-type="text"
-name="address"
-value="{{ $user->address }}"
-class="w-full border p-3 rounded mb-4">
-
-<button
-class="bg-green-600 text-white px-6 py-3 rounded">
-
-Update User
-
-</button>
-
-<a href="/users"
-class="ml-4">
-
-Cancel
-
-</a>
-
-</form>
-
+            <div class="flex items-center gap-4 pt-2">
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                    Update User
+                </button>
+                <a href="{{ route('users.index') }}" class="text-gray-500 hover:text-gray-700 transition">Cancel</a>
+            </div>
+        </form>
+    </div>
 </div>
 
-</body>
-</html>
+@endsection

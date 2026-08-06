@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Dashboard - Library Management System</title>
 <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -12,6 +13,7 @@
             box-sizing: border-box;
             font-family: Arial, sans-serif;
         }
+
 
         body {
             background: #f4f7fb;
@@ -507,7 +509,7 @@
     <div class="sidebar">
 
         <div class="logo">
-            <div class="logo-icon">📖</div>
+            <div class="logo-icon"><i class="fas fa-book-open" style="font-size:32px"></i></div>
             <div>
                 <h2>LIBRARY</h2>
                 <p>MANAGEMENT SYSTEM</p>
@@ -515,18 +517,16 @@
         </div>
 
         <div class="menu">
-            <a href="#" class="active">🏠 Dashboard</a>
-<a href="{{ route('user.books') }}">📚 Books Available</a>
-            <a href="{{ route('issue.book.list') }}">📖 My Issued Books</a>
-            <!-- <a href="#">📋 Book Requests</a>
-            <a href="#">⏰ Due Books</a> -->
-           <a href="{{ route('user.profile') }}">👤 My Profile</a>
+            <a href="#" class="active"><i class="fas fa-house mr-2"></i>Dashboard</a>
+<a href="{{ route('user.books') }}"><i class="fas fa-book mr-2"></i>Books Available</a>
+            <a href="{{ route('issue.book.list') }}"><i class="fas fa-book-open mr-2"></i>My Issued Books</a>
+           <a href="{{ route('user.profile') }}"><i class="fas fa-user mr-2"></i>My Profile</a>
         </div>
 
         <div class="mt-6 px-4">
     <a href="{{ route('logout') }}"
        class="block w-full text-center bg-gray-700 hover:bg-red-700 text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition duration-300">
-        🚪 Logout
+        <i class="fas fa-right-from-bracket mr-2"></i>Logout
     </a>
 </div>
 
@@ -559,11 +559,11 @@
 
         <div class="welcome-box">
             <div>
-                <h2>Welcome Back, {{ Auth::user()->name }}! 👋</h2>
+                <h2>Welcome Back, {{ Auth::user()->name }}!</h2>
                 <p>Manage your borrowed books, due dates, and library activities.</p>
             </div>
 
-            <div class="welcome-image">📚🌱</div>
+            <div class="welcome-image"><i class="fas fa-book-open" style="color:#e3efff"></i></div>
         </div>
 
        

@@ -6,6 +6,7 @@
     <title>Admin Login - Library Management System</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-400 to-indigo-700 flex items-center justify-center">
@@ -22,8 +23,8 @@
             <!-- Logo -->
             <div class="text-center">
 
-                <div class="w-20 h-20 mx-auto bg-blue-600 rounded-full flex items-center justify-center text-4xl shadow-lg">
-                    📚
+                <div class="w-20 h-20 mx-auto bg-blue-600 rounded-full flex items-center justify-center text-3xl text-white shadow-lg">
+                    <i class="fas fa-book-open"></i>
                 </div>
 
                 <h2 class="text-3xl font-bold text-white mt-5">
@@ -76,7 +77,7 @@
                 <button
                     type="submit"
                     class="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-3 rounded-xl font-semibold text-lg shadow-lg hover:from-blue-700 hover:to-indigo-800 transition duration-300">
-                    🔐 Login
+                    <i class="fas fa-lock mr-2"></i>Login
                 </button>
 
             </form>

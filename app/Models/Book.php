@@ -11,12 +11,26 @@ class Book extends Model
 
     protected $fillable = [
         'title',
-        'author',
-        'category',
+        'author_id',
+        'category_id',
+        'isbn',
+        'publisher',
+        'published_year',
+        'description',
+        'cover_image',
         'quantity',
     ];
 
-    // Relationship with Issued Books
+    public function author()
+    {
+        return $this->belongsTo(Author::class, 'author_id');
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
+
     public function issuedBooks()
     {
         return $this->hasMany(IssuedBook::class, 'book_id');

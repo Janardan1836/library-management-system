@@ -6,6 +6,7 @@
     <title>Library Register</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         body{
@@ -108,9 +109,9 @@
         <!-- Logo -->
         <div class="flex justify-center mb-5">
 
-            <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-xl">
+            <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-xl text-3xl text-blue-600">
 
-                📚
+                <i class="fas fa-book-open"></i>
 
             </div>
 

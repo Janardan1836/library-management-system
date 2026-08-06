@@ -1,91 +1,122 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Book</title>
+@extends('layouts.admin')
 
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100">
+@section('title', 'Edit Book')
+@section('page-title', 'Edit Book')
+@section('page-subtitle', 'Update the book details below')
 
-<div class="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-lg shadow">
+@section('content')
 
-    <h2 class="text-3xl font-bold mb-6 text-center">
-        Edit Book
-    </h2>
+<div class="max-w-3xl">
+    <div class="bg-white rounded-2xl shadow p-8">
 
-    <form action="{{ route('books.update', $book->id) }}" method="POST">
+        <form action="{{ route('books.update', $book->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            @csrf
+            @method('PUT')
 
-        @csrf
-        @method('PUT')
+            {{-- Title --}}
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Book Title <span class="text-red-500">*</span></label>
+                <input type="text" name="title" value="{{ old('title', $book->title) }}"
+                       class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                       required>
+            </div>
 
-        <div class="mb-4">
-            <label class="block font-semibold mb-2">
-                Book Title
-            </label>
+            {{-- Author + Category --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Author</label>
+                    <select name="author_id"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none bg-white">
+                        <option value="">— Select Author —</option>
+                        @foreach($authors as $author)
+                            <option value="{{ $author->id }}"
+                                {{ old('author_id', $book->author_id) == $author->id ? 'selected' : '' }}>
+                                {{ $author->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Category</label>
+                    <select name="category_id"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none bg-white">
+                        <option value="">— Select Category —</option>
+                        @foreach($categories as $category)
+                            <option value="{{ $category->id }}"
+                                {{ old('category_id', $book->category_id) == $category->id ? 'selected' : '' }}>
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
 
-            <input
-                type="text"
-                name="title"
-                value="{{ old('title', $book->title) }}"
-                class="w-full border rounded p-3"
-                required>
-        </div>
+            {{-- ISBN + Publisher --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">ISBN</label>
+                    <input type="text" name="isbn" value="{{ old('isbn', $book->isbn) }}"
+                           class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Publisher</label>
+                    <input type="text" name="publisher" value="{{ old('publisher', $book->publisher) }}"
+                           class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                </div>
+            </div>
 
-        <div class="mb-4">
-            <label class="block font-semibold mb-2">
-                Author
-            </label>
+            {{-- Published Year + Quantity --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Published Year</label>
+                    <input type="number" name="published_year" value="{{ old('published_year', $book->published_year) }}"
+                           class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                           min="1000" max="{{ date('Y') }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Quantity <span class="text-red-500">*</span></label>
+                    <input type="number" name="quantity" value="{{ old('quantity', $book->quantity) }}"
+                           class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                           min="0" required>
+                </div>
+            </div>
 
-            <input
-                type="text"
-                name="author"
-                value="{{ old('author', $book->author) }}"
-                class="w-full border rounded p-3"
-                required>
-        </div>
+            {{-- Description --}}
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Description</label>
+                <textarea name="description" rows="4"
+                          class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none resize-none">{{ old('description', $book->description) }}</textarea>
+            </div>
 
-        <div class="mb-4">
-            <label class="block font-semibold mb-2">
-                Category
-            </label>
+            {{-- Cover Image --}}
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Cover Image</label>
+                @if($book->cover_image)
+                <div class="flex items-center gap-4 mb-3">
+                    <img src="{{ asset('storage/' . $book->cover_image) }}"
+                         alt="{{ $book->title }}"
+                         class="w-20 h-28 object-cover rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Current cover. Upload a new image to replace it.</p>
+                </div>
+                @endif
+                <input type="file" name="cover_image" accept="image/*"
+                       class="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-500 file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                <p class="text-xs text-gray-400 mt-1">JPG, PNG or WebP — max 2 MB.</p>
+            </div>
 
-            <input
-                type="text"
-                name="category"
-                value="{{ old('category', $book->category) }}"
-                class="w-full border rounded p-3"
-                required>
-        </div>
+            {{-- Actions --}}
+            <div class="flex items-center gap-4 pt-2">
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                    Update Book
+                </button>
+                <a href="{{ route('books.index') }}" class="text-gray-500 hover:text-gray-700 transition">
+                    Cancel
+                </a>
+            </div>
 
-        <div class="mb-6">
-            <label class="block font-semibold mb-2">
-                Quantity
-            </label>
-
-            <input
-                type="number"
-                name="quantity"
-                value="{{ old('quantity', $book->quantity) }}"
-                class="w-full border rounded p-3"
-                required>
-        </div>
-
-        <button
-            type="submit"
-            class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700">
-            Update Book
-        </button>
-
-        <a href="{{ route('books.index') }}"
-           class="ml-4 text-gray-700 hover:text-black">
-            Cancel
-        </a>
-
-    </form>
-
+        </form>
+    </div>
 </div>
 
-</body>
-</html>
+@endsection

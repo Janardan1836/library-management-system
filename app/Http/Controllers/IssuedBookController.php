@@ -4,12 +4,16 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Carbon\Carbon;
 
+use App\Models\Admin;
 use App\Models\Book;
-use App\Models\LibraryUser;
+use App\Models\User;
 use App\Models\IssuedBook;
 use App\Models\UserBook;
+use App\Mail\BookRequestedMail;
+use App\Mail\BookApprovedMail;
 
 
 class IssuedBookController extends Controller
@@ -23,13 +27,13 @@ class IssuedBookController extends Controller
 {
     $books = Book::all();
 
-    $users = LibraryUser::all();
+    $users = User::all();
 
 
     $requests = UserBook::with(['book','user'])
         ->where('status','Pending')
         ->latest()
-        ->get();
+        ->paginate(10);
 
 
     return view(
@@ -105,7 +109,7 @@ class IssuedBookController extends Controller
         $issuedBooks = IssuedBook::with(['book','user'])
         ->where('status','Issued')
         ->latest()
-        ->get();
+        ->paginate(10);
 
 
         return view(
@@ -202,7 +206,7 @@ class IssuedBookController extends Controller
 
 
 
-        UserBook::create([
+        $userBook = UserBook::create([
 
             'book_id'=>$request->book_id,
 
@@ -216,8 +220,16 @@ class IssuedBookController extends Controller
 
         ]);
 
-
-
+        // Notify admin about the new request
+        $userBook->load(['book.author', 'user']);
+        $admin = Admin::first();
+        if ($admin) {
+            try {
+                Mail::to($admin->email)->send(new BookRequestedMail($userBook));
+            } catch (\Exception $e) {
+                // Mail failure should not block the request
+            }
+        }
 
         return redirect()
         ->route('user.books')
@@ -235,16 +247,34 @@ class IssuedBookController extends Controller
 
 
     /*
+    | USER : Cancel Pending Request
+    */
+
+    public function cancelIssue($id)
+    {
+        $request = UserBook::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->where('status', 'Pending')
+            ->firstOrFail();
+
+        $request->delete();
+
+        return redirect()
+            ->route('issue.book.list')
+            ->with('success', 'Book request cancelled successfully.');
+    }
+
+    /*
     | USER : My Requests
     */
 
    public function userIssuedBooks()
 {
-    $issuedBooks = IssuedBook::with('book')
+    $issuedBooks = IssuedBook::with(['book.author'])
         ->where('user_id', Auth::id())
         ->where('status', 'Issued')
         ->latest()
-        ->get();
+        ->paginate(10);
 
     return view('home-interface.myissued', compact('issuedBooks'));
 }
@@ -277,7 +307,7 @@ public function userReturnBook($id)
 
    public function approveRequest($id)
 {
-    $request = UserBook::findOrFail($id);
+    $request = UserBook::with(['book.author', 'book.category', 'user'])->findOrFail($id);
 
 
     // Check request is pending
@@ -316,7 +346,12 @@ public function userReturnBook($id)
     Book::where('id',$request->book_id)
         ->decrement('quantity');
 
-
+    // Notify the user their request was approved
+    try {
+        Mail::to($request->user->email)->send(new BookApprovedMail($request));
+    } catch (\Exception $e) {
+        // Mail failure should not block the approval
+    }
 
     return back()->with(
         'success',
@@ -377,7 +412,7 @@ public function userReturnBook($id)
 
         ->latest()
 
-        ->get();
+        ->paginate(10);
 
 
 
@@ -411,7 +446,7 @@ public function userReturnBook($id)
 
         ->latest()
 
-        ->get();
+        ->paginate(10);
 
 
 

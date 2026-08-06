@@ -156,7 +156,8 @@ class AuthController extends Controller
         ->take(5)
         ->get();
 
-    $recentBooks = \App\Models\Book::latest()
+    $recentBooks = \App\Models\Book::with(['author', 'category'])
+        ->latest()
         ->take(5)
         ->get();
     $newRegistrations = \App\Models\User::whereDate('created_at', today())->count();

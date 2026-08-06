@@ -4,16 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Issue Book</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-
-
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="bg-gray-100 min-h-screen">
 
     <div class="max-w-2xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-8">
 
         <h2 class="text-3xl font-bold text-center text-blue-600 mb-8">
-            📖 Issue Book
+            <i class="fas fa-book-open mr-2"></i>Issue Book
         </h2>
 
         <form action="{{ route('issue.book') }}" method="POST">
@@ -93,36 +92,36 @@
                     class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100"
                 >
             </div>
-            <div class=" mb-4 mt-8 pt-4 bg-red-100 border-l-4 border-red-600 text-red-800 p-4 rounded-lg">
-    <h3 class="text-xl font-bold">🚨 WARNING</h3>
 
-    <p class="mt-2">
-        If you fail to return this book on or before the due date,
-        <strong>a fine will be charged NRS 10/day for every overdue day.</strong>
-        Please return the book on time to avoid penalties and library restrictions.
-    </p>
-</div>
+            <div class="mb-4 mt-8 pt-4 bg-red-100 border-l-4 border-red-600 text-red-800 p-4 rounded-lg">
+                <h3 class="text-xl font-bold">
+                    <i class="fas fa-triangle-exclamation mr-2"></i>WARNING
+                </h3>
+
+                <p class="mt-2">
+                    If you fail to return this book on or before the due date,
+                    <strong>a fine will be charged NRS 10/day for every overdue day.</strong>
+                    Please return the book on time to avoid penalties and library restrictions.
+                </p>
+            </div>
 
             <!-- Buttons -->
             <div class="flex justify-between">
 
                 <a href="{{ url()->previous() }}"
                    class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg">
-                    ← Back
+                    <i class="fas fa-arrow-left mr-1"></i>Back
                 </a>
 
                 <button
                     type="submit"
                     class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg">
-                    📖 Confirm Issue
+                    <i class="fas fa-book-open mr-1"></i>Confirm Issue
                 </button>
 
             </div>
-             
 
         </form>
-      
-</div>
 
     </div>
 

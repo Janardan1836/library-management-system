@@ -6,6 +6,7 @@
     <title>My Issued Books</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body class="bg-gray-100">
@@ -15,12 +16,12 @@
     <div class="flex justify-between items-center mb-6">
 
         <h2 class="text-3xl font-bold text-gray-800">
-            📚 My Issued Books
+            <i class="fas fa-book-open mr-2 text-blue-600"></i>My Issued Books
         </h2>
 
         <a href="{{ route('user.dashboard') }}"
            class="bg-gray-700 text-white px-5 py-2 rounded hover:bg-gray-800">
-            ← Back
+            <i class="fas fa-arrow-left mr-1"></i>Back
         </a>
 
     </div>
@@ -70,7 +71,7 @@
             </td>
 
             <td class="p-3">
-                {{ $issue->book->author }}
+                {{ $issue->book->author->name ?? '—' }}
             </td>
 
             <td class="p-3">
@@ -121,14 +122,14 @@
                        onclick="return confirm('Are you sure you want to return this book?')"
                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">
 
-                        🔄 Return Book
+                        <i class="fas fa-rotate-left mr-1"></i>Return Book
 
                     </a>
 
                 @else
 
                     <span class="bg-blue-600 text-white px-4 py-2 rounded">
-                        ✔ Returned
+                        <i class="fas fa-check mr-1"></i>Returned
                     </span>
 
                 @endif
@@ -151,6 +152,12 @@
 
 </table>
     </div>
+
+    @if($issuedBooks->hasPages())
+        <div class="mt-5">
+            {{ $issuedBooks->links() }}
+        </div>
+    @endif
 
 </div>
 
